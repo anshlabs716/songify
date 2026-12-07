@@ -20,11 +20,16 @@ use serde::{Deserialize, Serialize};
 
 pub mod album;
 pub mod artist;
+pub mod device;
 pub mod episode;
 pub mod images;
+pub mod library;
 pub mod pager;
+pub mod playback;
 pub mod playlist;
 pub mod queue;
+pub mod search;
+pub mod show;
 pub mod track;
 pub mod user;
 
@@ -35,15 +40,27 @@ pub use album::Album;
 #[allow(unused_imports)]
 pub use artist::Artist;
 #[allow(unused_imports)]
+pub use device::Device;
+#[allow(unused_imports)]
 pub use episode::Episode;
 #[allow(unused_imports)]
 pub use images::Image;
 #[allow(unused_imports)]
+pub use library::{
+    PlaylistItem, RecentlyPlayed, RecentlyPlayedItem, SavedAlbum, SavedEpisode, SavedTrack,
+};
+#[allow(unused_imports)]
 pub use pager::{Page, Pager};
+#[allow(unused_imports)]
+pub use playback::{CurrentlyPlaying, PlaybackState, RepeatState};
 #[allow(unused_imports)]
 pub use playlist::Playlist;
 #[allow(unused_imports)]
 pub use queue::{Queue, QueueCapability, QueueItem};
+#[allow(unused_imports)]
+pub use search::{SearchResults, SearchType};
+#[allow(unused_imports)]
+pub use show::Show;
 #[allow(unused_imports)]
 pub use track::Track;
 #[allow(unused_imports)]

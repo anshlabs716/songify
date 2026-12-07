@@ -28,6 +28,21 @@ pub struct Page<T> {
     pub previous: Option<String>,
 }
 
+// Manual impl so `Page<T>: Default` holds for every `T`, not only
+// `T: Default` — required by `#[serde(default)]` on optional page fields.
+impl<T> Default for Page<T> {
+    fn default() -> Self {
+        Self {
+            items: Vec::new(),
+            total: 0,
+            limit: 0,
+            offset: 0,
+            next: None,
+            previous: None,
+        }
+    }
+}
+
 impl<T> Page<T> {
     /// Whether another page can be requested.
     ///

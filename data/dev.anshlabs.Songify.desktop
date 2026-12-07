@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Songify
+GenericName=Spotify Client
+Comment=Native Spotify client built with GTK4 and Libadwaita
+Exec=songify
+Icon=dev.anshlabs.Songify
+Terminal=false
+Categories=AudioVideo;Audio;Music;Player;
+Keywords=spotify;music;player;streaming;
+StartupNotify=true

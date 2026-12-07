@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.anshlabs.Songify</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Songify</name>
+  <summary>Native Spotify client for Linux</summary>
+  <description>
+    <p>
+      Songify is a native Spotify desktop client for Linux, written in Rust
+      with GTK4 and Libadwaita. It talks only to the official Spotify Web API
+      — no scraping, no unofficial endpoints, no embedded browser.
+    </p>
+    <p>
+      Browse recently played tracks, top artists and tracks, your saved
+      library and followed artists; search the catalogue; open album,
+      artist, playlist and show pages; control playback on any device
+      through Spotify Connect; view the queue and save it as a playlist;
+      reorder items within playlists you can edit.
+    </p>
+    <p>
+      Songify requires your own Spotify application in Development Mode.
+      Development Mode apps are personal/beta: the owner must have a Premium
+      account and up to five users can be allowlisted. Unsupported features
+      (MPRIS, playback-queue reordering, lyrics, recommendations) are shown
+      disabled with an explanation rather than faked.
+    </p>
+  </description>
+  <launchable type="desktop-id">dev.anshlabs.Songify.desktop</launchable>
+  <provides>
+    <binary>songify</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-07"/>
+  </releases>
+</component>

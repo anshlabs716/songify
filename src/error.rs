@@ -14,6 +14,12 @@ pub enum SongifyError {
     #[error("network error: {0}")]
     Network(#[from] reqwest::Error),
 
+    /// Transport failure from `ureq`, the synchronous client used for the
+    /// OAuth token exchange and artwork downloads (both run off the tokio
+    /// runtime, where `reqwest`'s async client cannot be used).
+    #[error("network error: {0}")]
+    Transport(String),
+
     #[error("spotify api error ({status}): {message}")]
     Api { status: u16, message: String },
 
@@ -77,7 +83,11 @@ impl SongifyError {
     pub fn is_retryable(&self) -> bool {
         matches!(
             self,
-            Self::QuotaExceeded | Self::RateLimited { .. } | Self::Network(_) | Self::Offline
+            Self::QuotaExceeded
+                | Self::RateLimited { .. }
+                | Self::Network(_)
+                | Self::Transport(_)
+                | Self::Offline
         )
     }
 

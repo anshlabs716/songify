@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#1db954"/>
+  <!-- Beamed eighth notes -->
+  <circle cx="42" cy="86" r="13" fill="#ffffff"/>
+  <circle cx="88" cy="78" r="13" fill="#ffffff"/>
+  <rect x="53" y="38" width="7" height="48" fill="#ffffff"/>
+  <rect x="99" y="30" width="7" height="48" fill="#ffffff"/>
+  <path d="M53 38 L106 29 L106 44 L53 53 Z" fill="#ffffff"/>
+</svg>

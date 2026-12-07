@@ -8,11 +8,16 @@
 // keeps `clippy` output meaningful instead of drowning in dead-code noise.
 #![allow(dead_code)]
 
+mod app;
+mod auth;
 mod error;
 mod models;
+mod runtime;
+mod settings;
+mod spotify;
+mod ui;
 
 use gtk4::prelude::*;
-use libadwaita::prelude::*;
 
 /// Application id — reverse-DNS, stable across releases.
 const APP_ID: &str = "dev.anshlabs.Songify";
@@ -38,47 +43,14 @@ fn init_logging() {
         .init();
 }
 
-/// Build the Phase 1 application shell.
+/// Build the application window and its shared context.
 ///
-/// Phase 1 deliberately stops at a working window: this proves the
-/// GTK4 + Libadwaita toolchain links and runs before any UI is layered on.
+/// `ui::shell::build_window` is the composition root: it loads settings and
+/// tokens, constructs every long-lived widget, populates the page stack, and
+/// presents the window.
 fn build_ui(app: &libadwaita::Application) {
-    let window = libadwaita::ApplicationWindow::builder()
-        .application(app)
-        .title("Songify")
-        .default_width(1100)
-        .default_height(720)
-        .build();
-
-    // AdwToolbarView: header + content, the standard Libadwaita page frame.
-    let toolbar_view = libadwaita::ToolbarView::new();
-
-    let header = libadwaita::HeaderBar::new();
-    header.set_title_widget(Some(&gtk4::Label::new(Some("Songify"))));
-    toolbar_view.add_top_bar(&header);
-
-    // Phase 1 content: an empty-state page confirming the shell booted.
-    // Phase 2 replaces this with the sidebar + Home navigation.
-    let status = gtk4::Label::new(Some(
-        "Songify\n\nPhase 1: application shell ready.\n\
-         Spotify sign-in, Home and playback arrive in later phases.",
-    ));
-    status.set_justify(gtk4::Justification::Center);
-    status.add_css_class("dim-label");
-
-    let clamp = libadwaita::Clamp::new();
-    clamp.set_child(Some(&status));
-
-    let page = gtk4::ScrolledWindow::builder()
-        .hexpand(true)
-        .vexpand(true)
-        .child(&clamp)
-        .build();
-    toolbar_view.set_content(Some(&page));
-
-    window.set_content(Some(&toolbar_view));
-    window.present();
-
+    ui::install_css();
+    let _ctx = ui::shell::build_window(app);
     tracing::info!("application shell built");
 }
 

@@ -122,6 +122,12 @@ impl Album {
             .collect::<Vec<_>>()
             .join(", ")
     }
+
+    /// Track count as displayed, when Spotify supplied one.
+    pub fn track_count_label(&self) -> Option<String> {
+        self.total_tracks
+            .map(|n| format!("{n} track{}", if n == 1 { "" } else { "s" }))
+    }
 }
 
 impl SimplifiedAlbum {
